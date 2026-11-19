@@ -1,85 +1,125 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #101318;
-  --color-nav: #20242c;
-  --color-line: #30343b;
-  --color-fg: #f5f5f5;
-  --color-muted: #d2d2d2;
-  --color-accent: #5180f2;
-  --color-blue: #0b38a5;
+  --color-base: #0b0d12;
+  --color-panel: #12151c;
+  --color-panel2: #171b24;
+  --color-line: #262b36;
+  --color-fg: #f3f4f1;
+  --color-muted: #8e95a3;
+  --color-blue: #2e5bff;
+  --color-navy: #0a1f52;
+  --color-lime: #d8ff3e;
+  --color-paper: #f1ece1;
+  --color-ink: #12100d;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-jb), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background-color: var(--color-ink);
+  background-color: var(--color-base);
   color: var(--color-fg);
+  overflow-x: hidden;
 }
 
-@layer utilities {
-  /*
-   * Contenedor del sitio: máximo 1368px, centrado.
-   * En pantallas más anchas quedan márgenes laterales.
-   */
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+@layer components {
+  /* Contenedor: 1440px, 64px de aire (32 en mobile) */
   .shell {
     width: 100%;
-    max-width: 1368px;
+    max-width: 1440px;
     margin-inline: auto;
     padding-inline: 1.5rem;
   }
   @media (min-width: 768px) {
     .shell {
-      padding-inline: 2.5rem;
+      padding-inline: 4rem;
     }
   }
 
-  /* Escala tipográfica calibrada a 1368px, fluida hacia abajo */
-  .h-eyebrow {
-    font-size: clamp(1.75rem, 3.8vw, 3.25rem); /* 52px */
-    line-height: 1.1;
-  }
-  .h-display {
-    font-size: clamp(2.25rem, 6.14vw, 5.25rem); /* 84px */
-    line-height: 1.08;
-  }
-  .h-role {
-    font-size: clamp(1.25rem, 2.78vw, 2.375rem); /* 38px */
-    line-height: 1.2;
-  }
-  .h-section {
-    font-size: clamp(1.5rem, 3.22vw, 2.75rem); /* 44px */
-    line-height: 1.2;
-  }
-  .t-lead {
-    font-size: clamp(1.0625rem, 1.9vw, 1.625rem); /* 26px */
-    line-height: 1.5;
-  }
-  .t-body {
-    font-size: clamp(0.9375rem, 1.61vw, 1.375rem); /* 22px */
-    line-height: 1.5;
-  }
-  .t-tag {
-    font-size: clamp(1rem, 1.75vw, 1.5rem); /* 24px */
-    line-height: 1.2;
-  }
-  .t-label {
-    font-size: clamp(0.75rem, 0.98vw, 0.875rem); /* 14px */
-    letter-spacing: 0.08em;
+  .mono {
+    font-family: var(--font-mono);
     text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 11px;
+    color: var(--color-muted);
   }
 
-  /* Aparición suave al hacer scroll */
+  .card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--color-lime);
+  }
+
+  /* Titular del hero */
+  .h-hero {
+    font-size: clamp(3.75rem, 9.2vw, 8.25rem); /* 60 → 132 */
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  /* Titular de sección */
+  .h-section {
+    font-size: clamp(2.5rem, 6vw, 5.5rem); /* 40 → 88 */
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  /* Titular del footer */
+  .h-footer {
+    font-size: clamp(2.75rem, 7.4vw, 6.875rem); /* 44 → 110 */
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  /* Manifiesto */
+  .h-manifesto {
+    font-size: clamp(1.5rem, 3.1vw, 2.625rem); /* 24 → 42 */
+    line-height: 1.36;
+    letter-spacing: -0.02em;
+  }
+
+  /* Tags del stack: en mobile fluyen, en desktop se posicionan inclinadas */
+  .tag-abs {
+    position: static;
+  }
+  @media (min-width: 1024px) {
+    .tag-abs {
+      position: absolute;
+      top: var(--t);
+      left: var(--l);
+    }
+  }
+}
+
+@layer utilities {
   .reveal {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
     transition:
       opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
