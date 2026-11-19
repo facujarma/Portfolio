@@ -1,8 +1,5 @@
-import { site } from "@/lib/content";
-
 /**
- * Tres franjas verticales con azul profundo en la base,
- * recortadas contra el fondo (x 825→1280, y 138→904 en el diseño de 1280px).
+ * Franjas verticales con azul profundo en la base.
  *
  * Los stops están muestreados del render de Figma: su interpolación de
  * degradados no es lineal en sRGB, así que un `to bottom, transparent, #0b38a5`
@@ -15,11 +12,11 @@ export function BlueBars() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute right-0 top-[138px] z-0 hidden h-[766px] w-[455px] items-end lg:flex"
+      className="pointer-events-none absolute inset-y-0 right-0 hidden w-[31%] max-w-[460px] items-end lg:flex"
     >
-      <div className="flex-1" style={{ height: 612, backgroundImage: BAR_GRADIENT }} />
-      <div className="flex-1" style={{ height: 688, backgroundImage: BAR_GRADIENT }} />
-      <div className="flex-1" style={{ height: 766, backgroundImage: BAR_GRADIENT }} />
+      <div className="h-[80%] flex-1" style={{ backgroundImage: BAR_GRADIENT }} />
+      <div className="h-[90%] flex-1" style={{ backgroundImage: BAR_GRADIENT }} />
+      <div className="h-full flex-1" style={{ backgroundImage: BAR_GRADIENT }} />
     </div>
   );
 }

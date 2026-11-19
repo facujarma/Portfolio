@@ -1,6 +1,5 @@
-import { AboutCard } from "@/components/AboutCard";
 import { AwardsCard } from "@/components/AwardsCard";
-import { BlueBars } from "@/components/BlueBars";
+import { BentoGrid } from "@/components/BentoGrid";
 import { ConnectRow } from "@/components/ConnectRow";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
@@ -8,18 +7,21 @@ import { StoryCard } from "@/components/StoryCard";
 
 export default function Home() {
   return (
-    <main id="top" className="relative overflow-x-clip bg-ink text-fg">
-      <BlueBars />
+    <main className="relative overflow-x-clip bg-ink text-fg">
       <Nav />
 
       <div className="relative z-10">
         <Hero />
 
-        <div className="mx-auto w-full max-w-[1280px] space-y-6 px-6 pb-24 md:px-[46px] md:pb-[120px]">
-          <AboutCard />
+        <div className="shell space-y-4 pb-24 md:pb-[120px]">
+          <BentoGrid />
           <ConnectRow />
           <StoryCard />
           <AwardsCard />
+          {/*
+            Próxima sección: proyectos.
+            Pendiente de diseño en Figma — no implementar todavía.
+          */}
         </div>
       </div>
     </main>

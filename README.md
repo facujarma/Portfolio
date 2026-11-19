@@ -32,20 +32,28 @@ placeholders que quedaron abiertos en el diseño de Figma:
 ```
 app/
   layout.tsx        fuentes (Inter + Playfair Display), metadata
-  globals.css       tokens de color + escala tipográfica fluida
+  globals.css       tokens, contenedor (.shell, máx 1368px) y escala tipográfica
   page.tsx          composición de la página
 components/
-  Nav.tsx           barra superior
-  Hero.tsx          nombre + rol
+  Nav.tsx           navbar sticky con anclas, scrollspy y menú mobile
+  Hero.tsx          nombre + rol + indicador de scroll
   BlueBars.tsx      franjas con degradado azul de la derecha
-  AboutCard.tsx     <education/>, <extracurricular/>, <contact/>
+  BentoGrid.tsx     <education/>, <extracurricular/>, <contact/>
   ConnectRow.tsx    "Hi, I'm Facundo-" + "Let's connect!"
   StoryCard.tsx     "How did we get here?"
   AwardsCard.tsx    Awards
   Reveal.tsx        aparición on-scroll (IntersectionObserver)
-lib/content.ts      contenido editable
+lib/content.ts      contenido editable + links del navbar
 .design/            renders de Figma usados como referencia
 ```
+
+## Layout
+
+- Contenedor: `.shell` = **máximo 1368px**, centrado; en pantallas más anchas
+  aparecen márgenes laterales.
+- Anclas del navbar: `#about`, `#story`, `#awards`, `#contact` (con
+  `scroll-padding-top` para que el header sticky no tape el título).
+- Pendiente: sección de **proyectos** al final (sin diseñar en Figma todavía).
 
 ## Fidelidad con el diseño
 

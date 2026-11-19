@@ -5,12 +5,13 @@ export function AwardsCard() {
   return (
     <Reveal
       as="section"
-      className="rounded-[20px] border-2 border-line bg-ink px-6 pb-12 pt-14 md:min-h-[449px] md:w-[689px] md:px-[67px] md:pb-16 md:pt-[71px]"
+      id="awards"
+      className="scroll-mt-24 rounded-[20px] border-2 border-line bg-ink p-6 md:p-8"
     >
       <h2 className="h-section font-semibold text-white">Awards</h2>
 
-      {site.awards.length > 0 && (
-        <ul className="mt-8 space-y-5 md:mt-10">
+      {site.awards.length > 0 ? (
+        <ul className="mt-6 space-y-4">
           {site.awards.map((award) => (
             <li key={`${award.title}-${award.year}`} className="t-body">
               <span className="font-normal text-white">{award.title}</span>
@@ -23,6 +24,10 @@ export function AwardsCard() {
             </li>
           ))}
         </ul>
+      ) : (
+        <p className="t-body mt-6 font-extralight text-muted/40">
+          {site.emptyLabel}
+        </p>
       )}
     </Reveal>
   );

@@ -18,6 +18,13 @@ export type AwardItem = {
   year: string;
 };
 
+export const nav = [
+  { label: "about", href: "#about" },
+  { label: "story", href: "#story" },
+  { label: "awards", href: "#awards" },
+  { label: "contact", href: "#contact" },
+];
+
 export const site = {
   eyebrow: "Portfolio",
   navLabel: "Welcome",
@@ -37,7 +44,8 @@ export const site = {
     { period: "2021 - 2026", place: "ORT Argentina" },
     { period: "2026 - today", place: "UBA - (carrera)" }, // TODO: nombre de la carrera
   ] satisfies EducationItem[],
-  extracurricular: [] as string[], // TODO: el diseño deja la columna vacía
+  extracurricular: [] as string[], // TODO: el diseño deja esta columna vacía
+  emptyLabel: "coming soon",
   contact: [
     {
       label: "facundo.jarma@gmail.com",

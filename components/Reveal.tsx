@@ -7,6 +7,8 @@ type RevealProps = {
   className?: string;
   /** Retardo en ms para escalonar la aparición */
   delay?: number;
+  /** id para anclas del navbar */
+  id?: string;
   as?: "div" | "section" | "article" | "li";
 };
 
@@ -14,6 +16,7 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
+  id,
   as = "div",
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
@@ -47,6 +50,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref as React.Ref<HTMLDivElement>}
+      id={id}
       className={`reveal ${className}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
