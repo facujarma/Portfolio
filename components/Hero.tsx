@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function Hero() {
   return (
-    <section className="flex min-h-[380px] items-end pb-14 pt-16 md:min-h-[707px] md:pb-[173px] md:pt-0">
+    <section className="flex min-h-[300px] items-end pb-12 pt-12 md:min-h-[707px] md:pb-[173px] md:pt-0">
       <div className="mx-auto w-full max-w-[1280px] px-6 md:px-[46px]">
         <div className="md:pl-[67px]">
           <Reveal>
