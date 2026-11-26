@@ -59,16 +59,16 @@ export function Nav() {
         aria-hidden
       />
 
-      <div className="shell flex h-[84px] items-center gap-4">
+      <div className="shell flex h-20 items-center gap-4">
         <a
           href="#top"
           onClick={() => setOpen(false)}
-          className="font-serif text-[30px] italic leading-none transition-colors hover:text-lime"
+          className="font-serif text-3xl italic leading-none transition-colors hover:text-lime"
         >
           {site.brand}
         </a>
 
-        <span className="hidden h-[18px] w-px bg-line sm:block" />
+        <span className="hidden h-4 w-px bg-line sm:block" />
 
         <span className="mono hidden sm:block">{site.who}</span>
 
@@ -83,7 +83,7 @@ export function Nav() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "true" : undefined}
-                className={`font-mono text-[12px] uppercase tracking-[0.1em] transition-colors ${
+                className={`font-mono text-xs uppercase tracking-widest transition-colors ${
                   isActive
                     ? "text-fg underline decoration-lime decoration-1 underline-offset-[6px]"
                     : "text-muted hover:text-fg"
@@ -95,7 +95,7 @@ export function Nav() {
           })}
           <a
             href="#contact"
-            className="rounded-full border border-lime px-5 py-[13px] font-mono text-[10px] uppercase tracking-[0.14em] text-lime transition-colors hover:bg-lime hover:text-ink"
+            className="rounded-full border border-lime px-5 py-3 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-lime transition-colors hover:bg-lime hover:text-ink"
           >
             {site.ctaLabel}
           </a>
@@ -135,7 +135,7 @@ export function Nav() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="border-b border-line/60 py-3 font-mono text-[13px] uppercase tracking-[0.1em] text-muted last:border-0 hover:text-fg"
+              className="border-b border-line/60 py-3 font-mono text-sm uppercase tracking-widest text-muted last:border-0 hover:text-fg"
             >
               {item.label}
             </a>

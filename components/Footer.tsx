@@ -2,9 +2,9 @@ import { footer } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-24 border-t border-line pb-12 pt-24 md:pt-[120px]">
+    <footer id="contact" className="scroll-mt-24 border-t border-line pb-12 pt-24">
       <div className="shell">
-        <h2 className="h-footer">
+        <h2 className="text-footer font-extrabold uppercase">
           {footer.titleTop}
           <em className="block font-serif font-normal normal-case italic">
             {footer.titleBottom}

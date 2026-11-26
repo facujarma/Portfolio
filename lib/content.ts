@@ -1,4 +1,4 @@
-// Todo el contenido editable del portfolio vive acá.
+// Contenido editable del portfolio. Sin medidas ni colores: eso vive en los tokens.
 
 export const nav = [
   { label: "01 About", href: "#about" },
@@ -34,7 +34,8 @@ export const about = {
 export const terminal = [
   { cmd: "$ whoami", out: "facundo.jarma" },
   { cmd: "$ uptime", out: "since 2020 · buenos aires" },
-  { cmd: "$ stack --current", out: "ts, react, next, node\npostgres, tailwind" },
+  { cmd: "$ stack --current", out: "ts, react, next, node" },
+  { cmd: "$ node", out: "postgres, tailwind" },
 ];
 
 export const monogram = {
@@ -46,14 +47,15 @@ export const monogram = {
 export const stack = {
   tag: "<stack/>",
   title: "Herramientas",
+  // el componente alterna la inclinación; acá sólo se marca la principal
   items: [
-    { label: "TypeScript", top: 14, left: 6, rot: -9, accent: true },
-    { label: "React", top: 2, left: 150, rot: 6 },
-    { label: "Next.js", top: 16, left: 262, rot: -4 },
-    { label: "Tailwind", top: 52, left: 196, rot: 2 },
-    { label: "Node", top: 96, left: 22, rot: 7 },
-    { label: "Postgres", top: 88, left: 126, rot: -7 },
-    { label: "Figma", top: 98, left: 286, rot: 4 },
+    { label: "TypeScript", accent: true },
+    { label: "React" },
+    { label: "Next.js" },
+    { label: "Tailwind" },
+    { label: "Node" },
+    { label: "Postgres" },
+    { label: "Figma" },
   ],
 };
 
@@ -86,7 +88,6 @@ export const awards = {
 export const manifesto = {
   index: "03 — Craft",
   text: "Empecé a programar en 2020, a los 11, en el medio de la pandemia. Sin nadie en casa que me enseñe, aprendí con videos de YouTube en mi tiempo libre. Con los años gané experiencia y hoy construyo productos completos, de punta a punta.",
-  // palabras que se resaltan en lima cuando el scroll las revela
   highlight: ["2020", "11", "YouTube"],
 };
 
@@ -97,7 +98,7 @@ export const projects = [
     tags: ["Next.js", "Postgres", "GCP", "B2B SaaS"],
     body: "Plataforma de datos para construcción. API en una VM de GCP, frontend en Vercel y un pipeline que convierte planillas en decisiones.",
     href: "#",
-    gradient: "linear-gradient(135deg,#1B2E6E,#2E5BFF 55%,#8FB0FF)",
+    tone: "blue",
   },
   {
     number: "02",
@@ -105,7 +106,7 @@ export const projects = [
     tags: ["Remotion", "three.js", "Node"],
     body: "Pipeline de video vertical: escenas 3D renderizadas por código y encoladas con concurrencia limitada para no fundir la máquina.",
     href: "#",
-    gradient: "linear-gradient(135deg,#3A2A6E,#7C4DFF 55%,#C6B4FF)",
+    tone: "violet",
   },
   {
     number: "03",
@@ -113,9 +114,9 @@ export const projects = [
     tags: ["Algorithms", "C++", "Team"],
     body: "Olimpiadas de informática argentinas: algoritmos y estructuras de datos contra reloj, resolviendo problemas que no se parecen a nada de la facultad.",
     href: "#",
-    gradient: "linear-gradient(135deg,#0F3D2E,#2FA37A 55%,#9FF0C9)",
+    tone: "mint",
   },
-];
+] as const;
 
 export const footer = {
   titleTop: "Let's build",

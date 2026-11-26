@@ -52,18 +52,18 @@ export function Manifesto() {
   }, []);
 
   return (
-    <section id="craft" className="scroll-mt-24 border-t border-line py-24 md:py-[140px]">
-      <div className="shell grid gap-10 md:grid-cols-[120px_1fr]">
-        <div className="mono sticky top-[120px] h-fit">
+    <section id="craft" className="scroll-mt-24 border-t border-line py-24">
+      <div className="shell grid gap-10 md:grid-cols-[7rem_1fr]">
+        <div className="mono sticky top-32 h-fit">
           {manifesto.index}
           <i
             ref={markerRef}
-            className="relative mt-[18px] block h-[120px] w-px bg-line after:absolute after:left-0 after:top-0 after:h-[var(--p,0%)] after:w-px after:bg-lime"
+            className="relative mt-[18px] block h-32 w-px bg-line after:absolute after:left-0 after:top-0 after:h-[var(--p,0%)] after:w-px after:bg-lime"
           />
         </div>
 
         <div>
-          <p ref={ref} className="h-manifesto max-w-[1040px]">
+          <p ref={ref} className="text-manifesto max-w-5xl">
             {manifesto.text.split(/\s+/).map((word, i) => {
               const clean = word.toLowerCase().replace(/[.,]/g, "");
               const hl = HIGHLIGHT.has(clean);
