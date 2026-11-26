@@ -1,9 +1,9 @@
 import { Bento } from "@/components/Bento";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { Manifesto } from "@/components/Manifesto";
 import { Nav } from "@/components/Nav";
 import { Projects } from "@/components/Projects";
+import { Story } from "@/components/Story";
 
 export default function Home() {
   return (
@@ -11,8 +11,8 @@ export default function Home() {
       <Nav />
       <Hero />
       <Bento />
+      <Story />
       <Projects />
-      <Manifesto />
       <Footer />
     </main>
   );

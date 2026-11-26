@@ -5,49 +5,37 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden py-16 md:py-28 lg:py-32"
+      className="relative overflow-hidden pb-20 pt-24 md:pb-32 md:pt-40"
     >
-      {/* franjas decorativas: proporciones, no alturas fijas */}
-      <div aria-hidden className="hero-bars">
-        <span />
-        <span />
-        <span />
-      </div>
+      {/* bloque azul: proporción del contenedor, pegado al borde derecho */}
+      <div aria-hidden className="hero-block" />
 
       <div className="shell relative">
-        <Reveal>
-          <div className="inline-flex items-center gap-3 rounded-pill border border-line bg-panel px-5 py-2.5">
-            <span className="size-1.5 rounded-full bg-lime shadow-[0_0_12px_var(--color-lime)]" />
-            <span className="mono">{hero.badge}</span>
+        <div className="flex items-start justify-between gap-10">
+          <Reveal>
+            <p className="text-role font-serif italic text-muted">
+              {hero.eyebrow}
+            </p>
+            <h1 className="text-hero mt-3 font-black uppercase">{hero.name}</h1>
+            <p className="text-role mt-3 font-serif italic text-muted">
+              {hero.role}
+            </p>
+          </Reveal>
+
+          <div className="sticker mt-2 hidden shrink-0 md:block">
+            <b>{hero.sticker.top}</b>
+            <span>{hero.sticker.bottom}</span>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={60}>
-          <h1 className="text-hero mt-10 font-extrabold uppercase md:mt-14">
-            {hero.titleTop}
-            <em className="block font-serif font-normal normal-case italic">
-              {hero.titleBottom}
-            </em>
-          </h1>
-        </Reveal>
-
-        <Reveal delay={140}>
-          <p className="mt-8 max-w-prose text-lg leading-relaxed text-muted md:mt-12">
-            {hero.sub}
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+        <Reveal delay={100}>
+          <div className="mt-14 flex flex-wrap items-center gap-3">
             <a href={hero.primary.href} className="btn btn-primary">
               {hero.primary.label} ↗
             </a>
-            <a href={hero.secondary.href} className="btn btn-ghost">
+            <a href={hero.secondary.href} className="btn btn-ghost-accent">
               {hero.secondary.label}
             </a>
-
-            <div className="sticker ml-auto hidden xl:block">
-              <b>{hero.sticker.top}</b>
-              <span>{hero.sticker.bottom}</span>
-            </div>
           </div>
         </Reveal>
       </div>

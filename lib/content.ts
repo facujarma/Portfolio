@@ -1,131 +1,108 @@
-// Contenido editable del portfolio. Sin medidas ni colores: eso vive en los tokens.
+// Contenido del portfolio. Sin medidas ni colores: eso vive en los tokens.
 
 export const nav = [
-  { label: "01 About", href: "#about" },
-  { label: "02 Work", href: "#work" },
-  { label: "03 Craft", href: "#craft" },
-  { label: "04 Contact", href: "#contact" },
+  { index: "01.", label: "About", href: "#about" },
+  { index: "02.", label: "Work", href: "#work" },
+  { index: "03.", label: "Contact", href: "#contact" },
 ];
 
 export const site = {
-  brand: "FJ",
-  who: "Facundo Jarma — Full Stack",
-  ctaLabel: "Let's talk",
+  status: "available",
   email: "facundo.jarma@gmail.com",
 };
 
 export const hero = {
-  badge: "Open for work — 2026",
-  titleTop: "Full stack",
-  titleBottom: "developer",
-  sub: "Estudiante de UBA en Buenos Aires. Construyo productos rápidos y cuidados.",
-  primary: { label: "Ver proyectos", href: "#work" },
-  secondary: { label: "Hablemos", href: "#contact" },
-  sticker: { top: "Hand-made", bottom: "since 2020" },
+  eyebrow: "Portfolio",
+  name: "Facundo Jarma",
+  role: "Full stack developer",
+  primary: { label: "Projects", href: "#work" },
+  secondary: { label: "Contact me", href: "#contact" },
+  sticker: { top: "Hand made", bottom: "est. 2020" },
 };
 
 export const about = {
-  tag: "<about/>",
   title: "Hey, I'm Facundo",
-  body: "Full stack developer. Estudiante de UBA, criado a base de YouTube y puzzles. Me gusta que las cosas carguen rápido y se entiendan sin manual.",
-  pill: "CV mode",
+  body: "I'm an UBA student based in Buenos Aires, raised by YouTube videos and puzzles. I like when things load fast and are understood easily.",
 };
 
-export const terminal = [
-  { cmd: "$ whoami", out: "facundo.jarma" },
-  { cmd: "$ uptime", out: "since 2020 · buenos aires" },
-  { cmd: "$ stack --current", out: "ts, react, next, node" },
-  { cmd: "$ node", out: "postgres, tailwind" },
-];
-
-export const monogram = {
-  letters: "FJ",
-  role: "full stack dev",
-  status: "● disponible",
+export const connect = {
+  kicker: "Don't worry, I'll make it real",
+  title: "Let's connect!",
+  cta: "Send me a message",
+  href: "mailto:facundo.jarma@gmail.com",
 };
 
-export const stack = {
-  tag: "<stack/>",
-  title: "Herramientas",
-  // el componente alterna la inclinación; acá sólo se marca la principal
-  items: [
-    { label: "TypeScript", accent: true },
-    { label: "React" },
-    { label: "Next.js" },
-    { label: "Tailwind" },
-    { label: "Node" },
-    { label: "Postgres" },
-    { label: "Figma" },
-  ],
-};
+export const monogram = { letters: "FJ" };
 
-export const note = {
-  label: "// now",
-  title: "Ahora",
-  body: "Terminando ORT, arrancando UBA y buscando el primer trabajo full time.",
+export const present = {
+  title: "Present",
+  body: "Graduating ORT, starting at UBA, and looking for my first full-time job.",
 };
 
 export const stats = [
-  { value: "5+", label: "años codeando", accent: true },
-  { value: "12", label: "proyectos", accent: false },
+  { value: "+5", label: "Years coding", accent: true },
+  { value: "12", label: "Projects", accent: false },
 ];
 
-export const contact = {
-  tag: "<contact/>",
-  title: "Let's connect",
-  body: "Don't worry, i'll make it real.",
-  email: "facundo.jarma@gmail.com",
+export const stack = {
+  tag: "</stack>",
+  items: [
+    { label: "TypeScript", accent: true },
+    { label: "Figma" },
+    { label: "node" },
+    { label: "React" },
+    { label: "Next.js" },
+    { label: "Postgres" },
+    { label: "Tailwind" },
+  ],
 };
 
 export const awards = {
-  tag: "<awards/>",
-  title: "Reconocimiento",
+  tag: "</awards>",
   year: "OIA 2023",
-  badge: "Oro nacional",
-  note: "Olimpiada de Informática Argentina.",
+  title: "National gold",
 };
 
-export const manifesto = {
-  index: "03 — Craft",
-  text: "Empecé a programar en 2020, a los 11, en el medio de la pandemia. Sin nadie en casa que me enseñe, aprendí con videos de YouTube en mi tiempo libre. Con los años gané experiencia y hoy construyo productos completos, de punta a punta.",
+export const story = {
+  label: "How did we get here?",
+  text: "I started programming in 2020, at 11 years old, in the middle of the pandemic. Without anyone to help me, I learned with YouTube videos in my free time. I gained experience, and today I build full products, head to toe.",
   highlight: ["2020", "11", "YouTube"],
 };
 
-export const projects = [
-  {
-    number: "01",
-    title: "BuildData",
-    tags: ["Next.js", "Postgres", "GCP", "B2B SaaS"],
-    body: "Plataforma de datos para construcción. API en una VM de GCP, frontend en Vercel y un pipeline que convierte planillas en decisiones.",
-    href: "#",
-    tone: "blue",
-  },
-  {
-    number: "02",
-    title: "Shorts Studio",
-    tags: ["Remotion", "three.js", "Node"],
-    body: "Pipeline de video vertical: escenas 3D renderizadas por código y encoladas con concurrencia limitada para no fundir la máquina.",
-    href: "#",
-    tone: "violet",
-  },
-  {
-    number: "03",
-    title: "OIA Argentina",
-    tags: ["Algorithms", "C++", "Team"],
-    body: "Olimpiadas de informática argentinas: algoritmos y estructuras de datos contra reloj, resolviendo problemas que no se parecen a nada de la facultad.",
-    href: "#",
-    tone: "mint",
-  },
-] as const;
+export const work = {
+  title: "Selected work",
+  rows: [
+    {
+      number: "01",
+      title: "BuildData",
+      category: "SaaS",
+      body: "Plataforma de datos para construcción: API en una VM de GCP, frontend en Vercel y un pipeline que convierte planillas en decisiones.",
+      href: "#",
+    },
+    {
+      number: "02",
+      title: "Shorts Studio",
+      category: "Video",
+      body: "Pipeline de video vertical: escenas 3D renderizadas por código y encoladas con concurrencia limitada para no fundir la máquina.",
+      href: "#",
+    },
+    {
+      number: "03",
+      title: "OIA Argentina",
+      category: "Algorithms",
+      body: "Olimpiadas de informática: algoritmos y estructuras de datos contra reloj. Medalla de oro en la instancia nacional.",
+      href: "#",
+    },
+  ],
+};
 
 export const footer = {
-  titleTop: "Let's build",
-  titleBottom: "something",
+  top: "Let's build",
+  bottom: "something",
   links: [
     { label: "Email", href: "mailto:facundo.jarma@gmail.com" },
-    { label: "GitHub", href: "https://github.com/facujarma" },
+    { label: "Github", href: "https://github.com/facujarma" },
     { label: "Instagram", href: "https://instagram.com/facujarma_" },
     { label: "LinkedIn", href: "#" },
   ],
-  fine: "Buenos Aires, AR — 2026",
 };

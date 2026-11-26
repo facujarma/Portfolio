@@ -1,58 +1,44 @@
-import { projects } from "@/lib/content";
+import { work } from "@/lib/content";
 import { Reveal } from "./Reveal";
 
 export function Projects() {
   return (
-    <section id="work" className="border-t border-line py-24">
+    <section id="work" className="scroll-mt-24 border-t border-line py-20 md:py-28">
       <div className="shell">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
-          <h2 className="text-section font-extrabold uppercase">Selected work</h2>
-        </div>
+        <h2 className="text-section font-black uppercase">{work.title}</h2>
 
-        {projects.map((project) => (
-          <Reveal
-            as="article"
-            key={project.number}
-            className="group grid gap-6 border-t border-line py-10 lg:grid-cols-[8rem_1fr_24rem] lg:items-center lg:gap-10 lg:py-12"
-          >
-            <span className="font-mono text-2xl text-line transition-colors group-hover:text-lime lg:text-4xl">
-              {project.number}
-            </span>
+        <div className="mt-12 md:mt-16">
+          {work.rows.map((row) => (
+            <Reveal
+              as="article"
+              key={row.number}
+              className="group grid grid-cols-[auto_1fr] items-start gap-5 border-t border-line py-10 md:grid-cols-[4rem_1fr_16rem] md:py-12 md:items-center md:gap-8"
+            >
+              <span className="font-mono text-sm text-muted transition-colors group-hover:text-lime">
+                {row.number}
+              </span>
 
-            <div>
-              <h3 className="text-title font-mono uppercase">{project.title}</h3>
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="text-title font-semibold uppercase">
+                    {row.title}
+                  </h3>
+                  <span className="chip">{row.category}</span>
+                </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="chip">
-                    {tag}
-                  </span>
-                ))}
+                <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">
+                  {row.body}
+                </p>
+
+                <a href={row.href} className="btn btn-outline mt-6">
+                  Visit project ↗
+                </a>
               </div>
 
-              <p className="mt-5 max-w-prose leading-relaxed text-muted">
-                {project.body}
-              </p>
-
-              <a
-                href={project.href}
-                className="mt-7 inline-flex items-stretch overflow-hidden rounded-lg border border-line transition-colors hover:border-lime"
-              >
-                <span className="px-6 py-4 font-mono text-xs uppercase tracking-widest">
-                  Ver proyecto
-                </span>
-                <i className="grid w-12 place-items-center bg-panel2 not-italic text-lime">
-                  ↗
-                </i>
-              </a>
-            </div>
-
-            <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-line transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:rotate-0 group-hover:scale-[1.02] -rotate-2">
-              <div className={`absolute inset-3 rounded-lg thumb tone-${project.tone}`} />
-              <div className="absolute inset-6 rounded-md border border-white/15 bg-base/50 backdrop-blur-sm" />
-            </div>
-          </Reveal>
-        ))}
+              <div className="col-span-2 aspect-[1.7] w-full rounded-sm bg-thumb md:col-span-1" />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
