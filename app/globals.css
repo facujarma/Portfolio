@@ -250,6 +250,11 @@ body {
       border-color 0.25s,
       transform 0.3s;
   }
+  .chip-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+  }
   .chip-accent {
     background: var(--color-lime);
     border-color: var(--color-lime);
