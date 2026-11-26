@@ -8,7 +8,7 @@ export const nav = [
 
 export const site = {
   status: "available",
-  email: "facundo.jarma@gmail.com",
+  email: "facundojarma@gmail.com",
 };
 
 export const hero = {
@@ -29,7 +29,7 @@ export const connect = {
   kicker: "Don't worry, I'll make it real",
   title: "Let's connect!",
   cta: "Send me a message",
-  href: "mailto:facundo.jarma@gmail.com",
+  href: "mailto:facundojarma@gmail.com",
 };
 
 export const monogram = { letters: "FJ" };
@@ -85,7 +85,7 @@ export const work = {
         "Configuré el dominio y el despliegue en Cloudflare y Vercel; colaboré en el material comercial y el contacto con potenciales clientes.",
       ],
       tech: ["Next.js", "Supabase", "Node.js", "Express", "WhatsApp Business API", "Cloudflare", "Vercel"],
-      href: "#",
+      href: "https://builddata.com.ar",
     },
     {
       number: "02",
@@ -96,7 +96,6 @@ export const work = {
         "Completé el proyecto con 100 horas de trabajo en Neighborhood, un desafío de Hack Club.",
       ],
       tech: ["Next.js", "Supabase", "Tailwind CSS"],
-      href: "#",
     },
     {
       number: "03",
@@ -107,7 +106,6 @@ export const work = {
         "Diseñé la interfaz en Figma e implementé la aplicación con React y Firebase.",
       ],
       tech: ["React", "Firebase", "ChatGPT API", "Figma"],
-      href: "#",
     },
   ],
 };
@@ -116,9 +114,11 @@ export const footer = {
   top: "Let's build",
   bottom: "something",
   links: [
-    { label: "Email", href: "mailto:facundo.jarma@gmail.com" },
+    { label: "Email", href: "mailto:facundojarma@gmail.com" },
     { label: "Github", href: "https://github.com/facujarma" },
-    { label: "Instagram", href: "https://instagram.com/facujarma_" },
-    { label: "LinkedIn", href: "#" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/facundo-n-jarma-urdangarin-ab7b52273/",
+    },
   ],
 };

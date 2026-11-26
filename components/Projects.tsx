@@ -56,9 +56,16 @@ export function Projects() {
                   ))}
                 </div>
 
-                <a href={row.href} className="btn btn-outline mt-7">
-                  Visit project ↗
-                </a>
+                {"href" in row && row.href && (
+                  <a
+                    href={row.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline mt-7"
+                  >
+                    Visit project ↗
+                  </a>
+                )}
               </div>
 
               <div className="col-span-2 aspect-[1.7] w-full rounded-sm bg-thumb md:col-span-1" />
